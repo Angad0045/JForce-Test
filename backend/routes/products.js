@@ -4,7 +4,11 @@ const Product = require("../schema/product");
 
 productRouter.post("/product/add", async (req, res) => {
   try {
-    const { title, description, category, price } = req?.body;
+    const { title, description, category, price } = req?.body || {};
+
+    if (!title || !price) {
+      return res.status(400).send("Title and Price are required fields.");
+    }
 
     const addProduct = new Product({
       title,
@@ -19,25 +23,29 @@ productRouter.post("/product/add", async (req, res) => {
       data: newProduct,
     });
   } catch (err) {
-    res.status(400).send("Something When Wrong :( ERROR :" + " " + err.message);
+    res.status(500).send("Something Went Wrong :( ERROR: " + err.message);
   }
 });
 
 productRouter.post("/product/remove", async (req, res) => {
   try {
-    const { title } = req?.body;
-    const product = await Product.find({ title });
+    const { id } = req?.body || {};
 
-    if (!product) {
-      throw new Error("Incorrect Product Title");
+    if (!id) {
+      return res.status(400).send("Product ID is required for removal.");
     }
-    const deleteProduct = await Product.deleteOne(product._id);
+
+    const deletedProduct = await Product.findByIdAndDelete(id);
+
+    if (!deletedProduct) {
+      return res.status(404).send("Product not found or already deleted.");
+    }
 
     res.json({
-      message: "Product added successfully!",
+      message: "Product removed successfully!",
     });
   } catch (err) {
-    res.status(400).send("Something When Wrong :( ERROR :" + " " + err.message);
+    res.status(500).send("Something Went Wrong :( ERROR: " + err.message);
   }
 });
 
@@ -50,7 +58,7 @@ productRouter.get("/product", async (req, res) => {
       data: allProducts,
     });
   } catch (err) {
-    res.status(400).send("Something When Wrong :( ERROR :" + " " + err.message);
+    res.status(500).send("Something Went Wrong :( ERROR: " + err.message);
   }
 });
 
