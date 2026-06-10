@@ -122,11 +122,11 @@ const Home = () => {
 
   return (
     <>
-      <div className="mt-11.5 h-screen w-full bg-green-50">
+      <div className="mt-11.5 h-screen w-full">
         <Navbar />
         {loading && <p className="text-center mt-5">Loading products...</p>}
         {error && <p className="text-center text-red-500 mt-5">{error}</p>}
-        <div className="max-w-4xl flex flex-wrap gap-5 p-10">
+        <div className="flex gap-5 p-10">
           {products.map((product) => (
             <ProductCard
               key={product._id}

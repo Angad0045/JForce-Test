@@ -63,7 +63,7 @@ const AddProduct = () => {
 
   return (
     <>
-      <div className="bg-green-50 h-screen w-full flex flex-col items-center justify-center">
+      <div className="h-screen w-full flex flex-col items-center justify-center">
         <Navbar />
         <form
           onSubmit={handleSubmit}
@@ -116,7 +116,7 @@ const AddProduct = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-10 bg-green-200 hover:bg-green-300 disabled:bg-gray-200 transition-colors rounded-full font-medium"
+            className="h-10 bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white transition-colors rounded-full font-medium"
           >
             Add
           </button>
